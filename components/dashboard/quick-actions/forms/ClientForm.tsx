@@ -5,16 +5,16 @@ import { Label } from "@/components/ui/label";
 
 export function ClientForm(){
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    console.log("Teste")
     e.preventDefault()
 
     const formData = new FormData(e.currentTarget)
 
     const payload = {
       email: formData.get("email"),
-      name: formData.get("name"),
-      phone: formData.get("phone"),
+      nome: formData.get("name"),
+      telefone: formData.get("phone"),
     }
+
 
     try{
       const response = await fetch('https://java-store-production.up.railway.app/clients', {
@@ -28,6 +28,7 @@ export function ClientForm(){
       if(!response.ok){
         throw new Error('Failed to create client')
       }
+      
 
     } catch (error) {
       console.error('Error creating client:', error)
@@ -37,8 +38,8 @@ export function ClientForm(){
 
     return(
       <DialogContent>
-                    <form onSubmit={(e) => handleSubmit(e)}>
-                    <DialogHeader>
+                    <form onSubmit={(e) => handleSubmit(e)}>  
+                      <DialogHeader>
                       <DialogTitle>Adicionar Novo Cliente</DialogTitle>
                     </DialogHeader>
                     <div className="grid gap-4">
